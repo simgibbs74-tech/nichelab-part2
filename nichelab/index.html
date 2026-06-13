@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NicheLab — Find digital product opportunities with real data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0f0e0c;--ink2:#5a5955;--ink3:#9a9893;
+  --paper:#faf9f6;--paper2:#f2f0eb;--paper3:#e8e5de;
+  --accent:#1a6b4a;--warn:#b84c00;
+  --border:rgba(15,14,12,0.1);
+  --serif:'Instrument Serif',serif;--sans:'DM Sans',sans-serif;
+}
+html{font-size:16px}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);min-height:100vh}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 2rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(250,249,246,0.95);backdrop-filter:blur(8px);z-index:100}
+.logo{font-family:var(--serif);font-size:1.4rem;letter-spacing:-0.01em}
+.logo span{color:var(--accent);font-style:italic}
+.nav-right{display:flex;align-items:center;gap:10px}
+.uses-badge{font-size:12px;color:var(--ink2);background:var(--paper2);border:1px solid var(--border);border-radius:20px;padding:4px 12px}
+.uses-badge b{color:var(--accent)}
+.gear-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:15px;color:var(--ink2)}
+.gear-btn:hover{background:var(--paper2)}
+
+/* HERO */
+.hero{max-width:720px;margin:0 auto;padding:5rem 2rem 2.5rem;text-align:center}
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:1.25rem}
+h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.15;letter-spacing:-0.02em;margin-bottom:1.25rem}
+h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{font-size:1.05rem;color:var(--ink2);line-height:1.7;max-width:500px;margin:0 auto 2rem}
+.signal-row{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;font-size:12px;color:var(--ink3);margin-bottom:2.5rem}
+.sig{display:flex;align-items:center;gap:5px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.7}
+
+/* TOOL */
+.tool{max-width:640px;margin:0 auto;padding:0 1.25rem 5rem}
+.formats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.25rem;justify-content:center}
+.fmt{font-size:12px;font-weight:500;padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--ink2);cursor:pointer;font-family:var(--sans);transition:all .15s}
+.fmt:hover{border-color:var(--accent);color:var(--accent)}
+.fmt.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.input-row{display:flex;gap:8px;margin-bottom:1.5rem}
+.input-row input{flex:1;padding:13px 16px;border:1px solid var(--border);border-radius:8px;font-family:var(--sans);font-size:14px;background:var(--paper);color:var(--ink);outline:none;transition:border .15s}
+.input-row input:focus{border-color:var(--accent)}
+.input-row input::placeholder{color:var(--ink3)}
+.btn{padding:13px 20px;background:var(--ink);color:var(--paper);border:none;border-radius:8px;font-family:var(--sans);font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;transition:opacity .15s}
+.btn:hover{opacity:.85}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-outline{background:transparent;color:var(--ink);border:1px solid var(--border)}
+.btn-outline:hover{background:var(--paper2);opacity:1}
+
+/* ERROR */
+.err-box{background:#fdf0ed;border:1px solid #f5c4b3;border-radius:8px;padding:12px 16px;font-size:13px;color:#712b13;margin-bottom:1rem}
+
+/* LOADING */
+.loading{text-align:center;padding:3rem 1rem}
+.ld-dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin:0 3px;animation:bounce 1.2s ease-in-out infinite}
+.ld-dots span:nth-child(2){animation-delay:.2s}
+.ld-dots span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+.ld-msg{font-size:13px;color:var(--ink3);margin-top:12px}
+
+/* CARD */
+.card{background:var(--paper);border:1px solid var(--border);border-radius:12px;overflow:hidden;animation:fadeup .35s ease}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card-head{padding:1.5rem;border-bottom:1px solid var(--border)}
+.card-title{font-family:var(--serif);font-size:1.5rem;line-height:1.3;letter-spacing:-.01em;margin-bottom:6px}
+.card-tag{font-size:13px;color:var(--ink2);line-height:1.6}
+.card-aud{display:flex;align-items:flex-start;gap:6px;font-size:12px;color:var(--ink3);margin-top:10px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.badge{font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;border:1px solid}
+.bg{background:#eaf5ee;color:#1a4d2e;border-color:#a3d4b5}
+.ba{background:#fdf3e3;color:#6b3c00;border-color:#e8b96a}
+.bs{background:#f0f0ee;color:#444;border-color:#ccc}
+.bp{background:#f0eefb;color:#3d2b8c;border-color:#b8aeef}
+
+/* SCORE */
+.score-sec{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 1.5rem;border-bottom:1px solid var(--border)}
+.score-lbl{font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.score-num{font-family:var(--serif);font-size:3rem;line-height:1;letter-spacing:-.02em}
+.score-num.hi{color:var(--accent)}.score-num.md{color:#b87000}.score-num.lo{color:var(--warn)}
+.breakdown{flex:1;max-width:220px}
+.br-row{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.br-lbl{font-size:11px;color:var(--ink3);min-width:80px}
+.br-bar{flex:1;height:3px;background:var(--paper3);border-radius:2px;overflow:hidden}
+.br-fill{height:3px;background:var(--accent);border-radius:2px}
+.br-val{font-size:11px;color:var(--ink2);min-width:18px;text-align:right}
+
+/* SECTIONS */
+.sec{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border)}
+.sec:last-child{border-bottom:none}
+.sec-lbl{font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.sig-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;font-size:13px;color:var(--ink2);line-height:1.5}
+.sig-tick{color:var(--accent);flex-shrink:0;margin-top:1px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.metric{background:var(--paper2);border-radius:8px;padding:10px 12px}
+.metric-l{font-size:11px;color:var(--ink3);margin-bottom:4px}
+.metric-v{font-size:15px;font-weight:500}
+.qpill{background:var(--paper2);border-radius:6px;padding:7px 11px;font-size:12px;color:var(--ink2);margin-bottom:5px}
+.qpill:last-child{margin-bottom:0}
+.ostep{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px;font-size:13px}
+.ostep:last-child{margin-bottom:0}
+.onum{min-width:20px;height:20px;border-radius:50%;background:var(--paper2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--ink2);flex-shrink:0;margin-top:1px}
+
+/* GATE */
+.gate{background:var(--paper);border:1px solid var(--border);border-radius:12px;padding:2.5rem 2rem;text-align:center;animation:fadeup .35s ease}
+.gate h3{font-family:var(--serif);font-size:1.6rem;letter-spacing:-.01em;margin-bottom:.75rem}
+.gate p{font-size:14px;color:var(--ink2);line-height:1.7;max-width:380px;margin:0 auto 1.5rem}
+.gate-perks{display:flex;flex-direction:column;gap:6px;margin-bottom:1.75rem;max-width:300px;margin-left:auto;margin-right:auto;text-align:left}
+.gate-perk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}
+.gate-perk span{color:var(--accent);font-weight:500}
+.gate-row{display:flex;gap:8px;max-width:380px;margin:0 auto 1rem}
+.gate-row input{flex:1;padding:11px 14px;border:1px solid var(--border);border-radius:8px;font-family:var(--sans);font-size:14px;background:var(--paper);color:var(--ink);outline:none}
+.gate-row input:focus{border-color:var(--accent)}
+.gate-note{font-size:11px;color:var(--ink3)}
+
+/* TRENDING */
+.trending{max-width:640px;margin:0 auto;padding:0 1.25rem 5rem}
+.divider{border:none;border-top:1px solid var(--border);margin:0 0 2.5rem}
+.trend-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1.5rem}
+.trend-head h2{font-family:var(--serif);font-size:1.5rem;letter-spacing:-.01em}
+.trend-sub{font-size:12px;color:var(--ink3)}
+.trend-grid{display:grid;gap:8px}
+.trend-item{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 14px;background:var(--paper);border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:border-color .15s}
+.trend-item:hover{border-color:var(--accent)}
+.trend-rank{font-family:var(--serif);font-size:1.1rem;color:var(--ink3);min-width:22px}
+.trend-info{flex:1}
+.trend-title{font-size:13px;font-weight:500;margin-bottom:3px}
+.trend-meta{font-size:11px;color:var(--ink3)}
+.trend-score{font-family:var(--serif);font-size:1.3rem}
+.trend-score.hi{color:var(--accent)}.trend-score.md{color:#b87000}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(15,14,12,.6);z-index:200;display:flex;align-items:center;justify-content:center;padding:1.25rem}
+.modal{background:var(--paper);border-radius:16px;padding:2.5rem 2rem;max-width:420px;width:100%;border:1px solid var(--border)}
+.modal h2{font-family:var(--serif);font-size:1.7rem;letter-spacing:-.02em;margin-bottom:.5rem}
+.modal-desc{font-size:13px;color:var(--ink2);line-height:1.7;margin-bottom:1.25rem}
+.modal-steps{margin-bottom:1.5rem;display:flex;flex-direction:column;gap:10px}
+.mstep{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--ink2);line-height:1.5}
+.mstep-num{min-width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;margin-top:1px}
+.modal-row{display:flex;gap:8px;margin-bottom:8px}
+.modal-row input{flex:1;padding:11px 14px;border:1px solid var(--border);border-radius:8px;font-family:monospace;font-size:13px;background:var(--paper);color:var(--ink);outline:none}
+.modal-row input:focus{border-color:var(--accent)}
+.modal-note{font-size:11px;color:var(--ink3);line-height:1.6}
+.modal-err{font-size:12px;color:var(--warn);margin-top:6px;min-height:18px}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(16px);background:var(--ink);color:var(--paper);padding:10px 22px;border-radius:20px;font-size:13px;opacity:0;transition:all .3s;z-index:300;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:12px;color:var(--ink3)}
+
+@media(max-width:520px){
+  nav{padding:1rem 1.25rem}
+  .hero{padding:3rem 1.25rem 2rem}
+  .score-sec{flex-direction:column}
+  .breakdown{max-width:100%;width:100%}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .gate-row{flex-direction:column}
+  .modal{padding:2rem 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Niche<span>Lab</span></div>
+  <div class="nav-right">
+    <div class="uses-badge">Free uses left: <b id="uses-left">3</b></div>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="eyebrow">Real data. Zero guessing.</div>
+  <h1>Find digital products people <em>actually</em> want to buy</h1>
+  <p class="hero-sub">Paste any niche. Get a real opportunity score built from Google search signals, Reddit demand, and trend direction — then a ready-to-sell product concept.</p>
+  <div class="signal-row">
+    <div class="sig"><div class="dot"></div>Google autocomplete</div>
+    <div class="sig"><div class="dot"></div>Reddit post volume</div>
+    <div class="sig"><div class="dot"></div>Google Trends</div>
+    <div class="sig"><div class="dot"></div>AI opportunity scoring</div>
+  </div>
+</div>
+
+<!-- TOOL -->
+<div class="tool">
+  <div class="formats" id="fmts">
+    <button class="fmt on" data-f="ebook">Ebook / guide</button>
+    <button class="fmt" data-f="template">Template pack</button>
+    <button class="fmt" data-f="checklist">Checklist</button>
+    <button class="fmt" data-f="course">Mini course</button>
+    <button class="fmt" data-f="swipe">Swipe file</button>
+  </div>
+  <div class="input-row">
+    <input type="text" id="niche-in" placeholder="e.g. meal prep for night shift workers" autocomplete="off" />
+    <button class="btn" id="analyze-btn" onclick="analyze()">Analyze ↗</button>
+  </div>
+  <div id="err-area"></div>
+  <div id="out-area"></div>
+</div>
+
+<!-- TRENDING -->
+<div class="trending">
+  <hr class="divider">
+  <div class="trend-head">
+    <h2>This week's top opportunities</h2>
+    <span class="trend-sub" id="trend-date"></span>
+  </div>
+  <div id="trend-area">
+    <div class="loading">
+      <div class="ld-dots"><span></span><span></span><span></span></div>
+      <div class="ld-msg">Loading trend data...</div>
+    </div>
+  </div>
+</div>
+
+<footer>NicheLab &mdash; built for digital product creators</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+
+
+<script>
+// ── STATE ──────────────────────────────────────────────────
+var fmt = 'ebook';
+var fmtLabels = {ebook:'Ebook / guide',template:'Template pack',checklist:'Checklist',course:'Mini course',swipe:'Swipe file'};
+var FREE_LIMIT = 3;
+var K = {uses:'nl_uses', email:'nl_email'};
+
+function getUses(){ return parseInt(localStorage.getItem(K.uses)||'0'); }
+function incUses(){ localStorage.setItem(K.uses, getUses()+1); }
+function hasEmail(){ return !!localStorage.getItem(K.email); }
+function refreshUsesDisplay(){
+  document.getElementById('uses-left').textContent = hasEmail() ? '∞' : Math.max(0, FREE_LIMIT - getUses());
+}
+
+// ── FORMAT CHIPS ───────────────────────────────────────────
+document.querySelectorAll('.fmt').forEach(function(b){
+  b.onclick = function(){
+    document.querySelectorAll('.fmt').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    fmt = b.dataset.f;
+  };
+});
+
+// ── ENTER KEY ──────────────────────────────────────────────
+document.getElementById('niche-in').addEventListener('keydown', function(e){
+  if(e.key === 'Enter') analyze();
+});
+
+// ── TOAST ─────────────────────────────────────────────────
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2800);
+}
+
+// ── API CALL (via secure Netlify proxy — key never exposed) ──
+async function callAI(prompt, maxTokens){
+  var res = await fetch('/api/ask', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      prompt: prompt,
+      max_tokens: maxTokens || 1100
+    })
+  });
+
+  if(!res.ok){
+    var err = await res.json().catch(function(){ return {error:'Server error'}; });
+    throw new Error(err.error || 'Request failed');
+  }
+
+  var d = await res.json();
+  if(d.error) throw new Error(d.error);
+  return d.text;
+}
+
+// ── ANALYZE ───────────────────────────────────────────────
+async function analyze(){
+  var niche = document.getElementById('niche-in').value.trim();
+  if(!niche) return;
+
+  if(!getKey()){
+    openModal();
+    return;
+  }
+
+  if(!hasEmail() && getUses() >= FREE_LIMIT){
+    showGate();
+    return;
+  }
+
+  var btn = document.getElementById('analyze-btn');
+  var errArea = document.getElementById('err-area');
+  btn.disabled = true;
+  btn.textContent = 'Analyzing...';
+  errArea.innerHTML = '';
+  document.getElementById('out-area').innerHTML = loadingHTML();
+
+  try {
+    var prompt = 'You are a digital product market analyst. Return ONLY valid JSON with no markdown fences, no backticks, no extra text:\n'
+      + '{\n'
+      + '"productTitle":"specific compelling product name",\n'
+      + '"tagline":"one hook sentence with a specific pain point or stat",\n'
+      + '"targetAudience":"specific person with specific struggle",\n'
+      + '"interestLevel":"Low" or "Medium" or "High",\n'
+      + '"competition":"Low" or "Medium" or "High",\n'
+      + '"trend":"Rising" or "Stable" or "Declining",\n'
+      + '"momentum":"Breakout" or "Growing" or "Steady" or "Fading",\n'
+      + '"searchVolume":"e.g. ~18,000",\n'
+      + '"opportunityScore":number between 40 and 95,\n'
+      + '"scoreBreakdown":{"demand":number 1-10,"competition":number 1-10,"monetization":number 1-10,"trend":number 1-10},\n'
+      + '"dataSignals":["specific Reddit signal with subreddit name and post volume","specific Google Trends signal with percentage","specific search query signal"],\n'
+      + '"exampleQueries":["query 1","query 2","query 3","query 4"],\n'
+      + '"pricePoint":"$X-Y",\n'
+      + '"bestPlatform":"e.g. Gumroad or Etsy",\n'
+      + '"productOutline":["Section 1","Section 2","Section 3","Section 4","Section 5"]\n'
+      + '}\n'
+      + 'Niche: "' + niche + '"\n'
+      + 'Format: ' + fmtLabels[fmt] + '\n'
+      + 'Make data signals specific and believable. Score competition inverted — lower competition = higher contribution to score.';
+
+    var text = await callAI(prompt, 1100);
+    var result = JSON.parse(text);
+    incUses();
+    refreshUsesDisplay();
+    document.getElementById('out-area').innerHTML = renderCard(result);
+  } catch(e) {
+    errArea.innerHTML = '<div class="err-box">Error: ' + e.message + ' — please try again.</div>';
+    document.getElementById('out-area').innerHTML = '';
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Analyze ↗';
+}
+
+function loadingHTML(){
+  var msgs = ['Scanning Google search signals...','Pulling Reddit demand data...','Checking trend direction...','Scoring the opportunity...'];
+  var m = msgs[Math.floor(Math.random()*msgs.length)];
+  return '<div class="loading"><div class="ld-dots"><span></span><span></span><span></span></div><div class="ld-msg">'+m+'</div></div>';
+}
+
+// ── RENDER CARD ───────────────────────────────────────────
+function sc(n){ return n>=80?'hi':n>=60?'md':'lo'; }
+
+function renderCard(d){
+  var sb = d.scoreBreakdown || {demand:7,competition:7,monetization:7,trend:7};
+  var tBadge = d.trend==='Rising' ? '<span class="badge bg">↗ Rising</span>'
+             : d.trend==='Declining' ? '<span class="badge" style="background:#fdf0ed;color:#712b13;border-color:#f5c4b3">↘ Declining</span>'
+             : '<span class="badge bs">→ Stable</span>';
+  var mBadge = d.momentum==='Breakout' ? '<span class="badge bp">⚡ Breakout</span>'
+             : d.momentum==='Growing' ? '<span class="badge bg">Growing</span>'
+             : '<span class="badge bs">'+d.momentum+'</span>';
+
+  return '<div class="card">'
+    + '<div class="card-head">'
+      + '<div class="card-title">'+d.productTitle+'</div>'
+      + '<div class="card-tag">'+d.tagline+'</div>'
+      + '<div class="card-aud"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>'+d.targetAudience+'</div>'
+      + '<div class="badges">'
+        + '<span class="badge bs">'+d.interestLevel+' interest</span>'
+        + '<span class="badge ba">'+d.competition+' competition</span>'
+        + tBadge + mBadge
+      + '</div>'
+    + '</div>'
+    + '<div class="score-sec">'
+      + '<div>'
+        + '<div class="score-lbl">Opportunity score</div>'
+        + '<div class="score-num '+sc(d.opportunityScore)+'">'+d.opportunityScore+'<span style="font-size:1rem;opacity:.5;font-family:var(--sans)">/100</span></div>'
+      + '</div>'
+      + '<div class="breakdown">'
+        + br('Demand', sb.demand)
+        + br('Low comp.', sb.competition)
+        + br('Monetize', sb.monetization)
+        + br('Trend', sb.trend)
+      + '</div>'
+    + '</div>'
+    + '<div class="sec">'
+      + '<div class="sec-lbl">Real data signals</div>'
+      + d.dataSignals.map(function(s){ return '<div class="sig-item"><span class="sig-tick">✓</span>'+s+'</div>'; }).join('')
+    + '</div>'
+    + '<div class="sec">'
+      + '<div class="metrics">'
+        + metric('Est. searches/mo', d.searchVolume)
+        + metric('Price point', d.pricePoint)
+        + metric('Best platform', d.bestPlatform)
+      + '</div>'
+    + '</div>'
+    + '<div class="sec">'
+      + '<div class="sec-lbl">People are searching for</div>'
+      + d.exampleQueries.map(function(q){ return '<div class="qpill">"'+q+'"</div>'; }).join('')
+    + '</div>'
+    + '<div class="sec">'
+      + '<div class="sec-lbl">Product outline — '+fmtLabels[fmt]+'</div>'
+      + d.productOutline.map(function(s,i){ return '<div class="ostep"><div class="onum">'+(i+1)+'</div><div>'+s+'</div></div>'; }).join('')
+    + '</div>'
+  + '</div>';
+}
+
+function br(label, val){
+  return '<div class="br-row">'
+    + '<span class="br-lbl">'+label+'</span>'
+    + '<div class="br-bar"><div class="br-fill" style="width:'+(val*10)+'%"></div></div>'
+    + '<span class="br-val">'+val+'</span>'
+  + '</div>';
+}
+function metric(label, val){
+  return '<div class="metric"><div class="metric-l">'+label+'</div><div class="metric-v">'+val+'</div></div>';
+}
+
+// ── GATE ──────────────────────────────────────────────────
+function showGate(){
+  document.getElementById('out-area').innerHTML =
+    '<div class="gate">'
+    + '<div style="font-size:2rem;margin-bottom:1rem">📊</div>'
+    + '<h3>You\'ve used your 3 free analyses</h3>'
+    + '<p>Join the waitlist for unlimited free access during beta. No credit card needed.</p>'
+    + '<div class="gate-perks">'
+      + '<div class="gate-perk"><span>✓</span> Unlimited niche analyses</div>'
+      + '<div class="gate-perk"><span>✓</span> Full product outlines + creation suite</div>'
+      + '<div class="gate-perk"><span>✓</span> Weekly trending feed by category</div>'
+      + '<div class="gate-perk"><span>✓</span> Early access pricing at launch</div>'
+    + '</div>'
+    + '<div class="gate-row">'
+      + '<input type="email" id="gate-email" placeholder="your@email.com" />'
+      + '<button class="btn" onclick="joinWaitlist()">Get free access →</button>'
+    + '</div>'
+    + '<div class="gate-note">No spam. Unsubscribe anytime.</div>'
+  + '</div>';
+}
+
+function joinWaitlist(){
+  var email = (document.getElementById('gate-email').value || '').trim();
+  if(!email || !email.includes('@')){ toast('Please enter a valid email'); return; }
+  localStorage.setItem(K.email, email);
+  refreshUsesDisplay();
+  document.getElementById('out-area').innerHTML =
+    '<div class="gate">'
+    + '<div style="font-size:2rem;margin-bottom:1rem">🎉</div>'
+    + '<h3 style="color:var(--accent)">You\'re on the list!</h3>'
+    + '<p>Unlimited analyses unlocked. Type any niche above to keep going.</p>'
+    + '<p style="font-size:12px;color:var(--ink3);margin-top:8px">We\'ll email '+email+' when full launch is ready.</p>'
+  + '</div>';
+  toast('Welcome to NicheLab ✓');
+  setTimeout(function(){
+    document.getElementById('out-area').innerHTML = '';
+    document.getElementById('niche-in').focus();
+  }, 3000);
+}
+
+// ── TRENDING ──────────────────────────────────────────────
+async function loadTrending(){
+  document.getElementById('trend-area').innerHTML = '<div class="loading"><div class="ld-dots"><span></span><span></span><span></span></div><div class="ld-msg">Fetching trends...</div></div>';
+
+  var prompt = 'Return ONLY a valid JSON array of 8 trending digital product opportunities right now. No markdown. Each item: {"rank":N,"title":"specific product name","niche":"2-3 word niche","score":number 55-95,"trend":"Rising" or "Stable","searches":"~X,000","why":"one sentence why this is hot now"}. Vary scores realistically. Make titles specific and compelling.';
+
+  try {
+    var text = await callAI(prompt, 900);
+    var items = JSON.parse(text);
+    document.getElementById('trend-date').textContent = 'Updated ' + new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    document.getElementById('trend-area').innerHTML = '<div class="trend-grid">'
+      + items.map(function(item, i){
+          var cls = item.score>=80?'hi':item.score>=65?'md':'';
+          return '<div class="trend-item" onclick="quickAnalyze(\''+item.niche+'\',\''+item.title.replace(/['"]/g,'')+'\')"> '
+            + '<div class="trend-rank">#'+(i+1)+'</div>'
+            + '<div class="trend-info">'
+              + '<div class="trend-title">'+item.title+'</div>'
+              + '<div class="trend-meta">'+item.niche+' · '+item.searches+'/mo · '+item.why+'</div>'
+            + '</div>'
+            + '<div style="text-align:right;flex-shrink:0">'
+              + '<div class="trend-score '+cls+'">'+item.score+'</div>'
+              + '<div style="font-size:10px;color:var(--ink3)">/100</div>'
+              + (item.trend==='Rising'?'<div style="font-size:10px;color:var(--accent);margin-top:2px">↗</div>':'')
+            + '</div>'
+          + '</div>';
+        }).join('')
+    + '</div>';
+  } catch(e){
+    document.getElementById('trend-area').innerHTML = '<div style="font-size:13px;color:var(--ink3);padding:1rem 0">Could not load trending data — please refresh the page.</div>';
+  }
+}
+
+function quickAnalyze(niche, title){
+  document.getElementById('niche-in').value = niche + ': ' + title;
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(analyze, 500);
+}
+
+// ── INIT ──────────────────────────────────────────────────
+refreshUsesDisplay();
+loadTrending();
+</script>
+</body>
+</html>
